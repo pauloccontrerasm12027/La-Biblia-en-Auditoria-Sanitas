@@ -1,1 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Biblia de Auditoría Concurrente – EPS Sanitas</title>
+  <!-- Librería para leer el archivo Excel directamente en el navegador -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Iconos modernos (Lucide) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --primary: #0A3A75;
+      --primary-light: #1363C6;
+      --primary-soft: #E3F0FF;
+      --bg: #F4F7FB;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --green: #059669;
+      --green-bg: #D1FAE5;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; -webkit-tap-highlight-color: transparent; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 18px 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 12px rgba(10, 58, 117, 0.2);
+    }
+    .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.2px; }
+    .brand p { font-size: 0.75rem; opacity: 0.85; margin-top: 2px; }
+    .badge-status { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; }
+
+    /* Search Bar */
+    .search-box { position: relative; }
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      outline: none;
+    }
+    .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--primary-light); width: 18px; height: 18px; }
+
+    /* Filter Chips */
+    .chips-container {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px 4px;
+      scrollbar-width: none;
+    }
+    .chips-container::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap;
+      padding: 7px 14px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Content Area */
+    main { padding: 12px 16px; max-width: 720px; margin: 0 auto; }
+    .section-title { font-size: 0.85rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin: 8px 0 12px; display: flex; justify-content: space-between; align-items: center; }
+    .count-badge { background: var(--primary-soft); color: var(--primary); padding: 2px 8px; border-radius: 12px; font-size: 0.72rem; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      border-left: 4px solid var(--primary-light);
+    }
+    .card.amber { border-left-color: var(--amber); }
+    .card.red { border-left-color: var(--red); }
+    .card.green { border-left-color: var(--green); }
+
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .card-title { font-size: 0.95rem; font-weight: 700; color: var(--primary); line-height: 1.3; }
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .tag.amber { background: var(--amber-bg); color: var(--amber); }
+    .tag.red { background: var(--red-bg); color: var(--red); }
+    .tag.green { background: var(--green-bg); color: var(--green); }
+
+    .card-body { font-size: 0.84rem; color: #334155; line-height: 1.45; }
+    .card-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 0.8rem; }
+    .card-row strong { color: var(--primary); }
+
+    .btn-copy {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-copy:active { opacity: 0.7; }
+
+    /* Loading & Empty States */
+    .state-box { text-align: center; padding: 48px 20px; color: var(--text-muted); }
+    .spinner {
+      width: 36px; height: 36px; border: 4px solid var(--primary-soft);
+      border-top-color: var(--primary); border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Bottom Navigation */
+    nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 10px;
+      z-index: 60;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      color: var(--text-muted); font-size: 0.68rem; font-weight: 600;
+      cursor: pointer; border: none; background: none; flex: 1;
+    }
+    .nav-item i { width: 20px; height: 20px; }
+    .nav-item.active { color: var(--primary); }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+      background: #0F172A; color: #fff; padding: 8px 16px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: opacity 0.25s; z-index: 100;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>Biblia de Auditoría</h1>
+        <p>EPS Sanitas • Regional Medellín 2026</p>
+      </div>
+      <span class="badge-status" id="statusBadge">Cargando...</span>
+    </div>
+    <div class="search-box">
+      <i data-lucide="search"></i>
+      <input type="text" id="searchInput" placeholder="Buscar CUPS, medicamento, criterio UCI..." autocomplete="off" />
+    </div>
+  </header>
+
+  <div class="chips-container" id="subFilters"></div>
+
+  <main id="content">
+    <div class="state-box">
+      <div class="spinner"></div>
+      <p>Cargando base de datos desde Excel...</p>
+    </div>
+  </main>
+
+  <nav>
+    <button class="nav-item active" data-tab="inicio">
+      <i data-lucide="compass"></i><span>Ruta</span>
+    </button>
+    <button class="nav-item" data-tab="cups">
+      <i data-lucide="file-check"></i><span>CUPS/Juntas</span>
+    </button>
+    <button class="nav-item" data-tab="meds">
+      <i data-lucide="pill"></i><span>Meds/PROA</span>
+    </button>
+    <button class="nav-item" data-tab="uci">
+      <i data-lucide="activity"></i><span>UCI/Guías</span>
+    </button>
+    <button class="nav-item" data-tab="contactos">
+      <i data-lucide="phone-call"></i><span>Escalar</span>
+    </button>
+  </nav>
+
+  <div id="toast">Copiado al portapapeles</div>
+
+  <script>
+    const EXCEL_FILE = 'BIBLIA_AUDITORIA_CONCURRENTE_2026.xlsx';
+    let DB = {};
+    let currentTab = 'inicio';
+    let currentSub = 'all';
+
+    // Utilidad para leer una hoja saltando filas de título
+    function parseSheet(workbook, name, headerRowIndex = 4) {
+      const sheet = workbook.Sheets[name];
+      if (!sheet) return [];
+      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+      if (rows.length <= headerRowIndex) return [];
+      const headers = rows[headerRowIndex].map(h => String(h || '').trim());
+      const out = [];
+      for (let i = headerRowIndex + 1; i < rows.length; i++) {
+        const r = rows[i];
+        if (!r || r.every(cell => String(cell).trim() === '')) continue;
+        const obj = {};
+        headers.forEach((h, idx) => {
+          if (h && !h.toLowerCase().includes('aux')) obj[h] = String(r[idx] ?? '').trim();
+        });
+        out.push(obj);
+      }
+      return out;
+    }
+
+    async function init() {
+      lucide.createIcons();
+      try {
+        const res = await fetch(EXCEL_FILE);
+        if (!res.ok) throw new Error('No se encontró el archivo Excel en el repositorio.');
+        const buf = await res.arrayBuffer();
+        const wb = XLSX.read(buf, { type: 'array' });
+
+        DB.ruta = parseSheet(wb, 'RUTA AUDITOR', 4);
+        DB.juntas = parseSheet(wb, 'JUNTAS Y COHORTES', 4);
+        DB.cups = parseSheet(wb, 'CUPS JUNTAS', 4);
+        DB.reglasCups = parseSheet(wb, 'REGLAS CUPS', 4);
+        DB.uci = parseSheet(wb, 'UCI CRITERIOS', 4);
+        DB.meds = parseSheet(wb, 'MEDICAMENTOS ALERTA', 4);
+        DB.proa = parseSheet(wb, 'PROA ANTIBIOTICOS', 4);
+        DB.guias = parseSheet(wb, 'GUIAS CLINICAS', 4);
+        DB.extramurales = parseSheet(wb, 'EXTRAMURALES', 4);
+        DB.contactos = parseSheet(wb, 'CONTACTOS', 4);
+
+        document.getElementById('statusBadge').textContent = 'Actualizado';
+        render();
+      } catch (err) {
+        document.getElementById('statusBadge').textContent = 'Error';
+        document.getElementById('content').innerHTML = `
+          <div class="state-box">
+            <p style="color:#DC2626;font-weight:700;">Error al cargar ${EXCEL_FILE}</p>
+            <p style="margin-top:6px;font-size:0.82rem;">Verifica que el archivo Excel esté en la misma carpeta que index.html en GitHub Pages.</p>
+          </div>`;
+      }
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => {
+        const t = document.getElementById('toast');
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 1800);
+      });
+    }
+
+    function renderSubFilters() {
+      const container = document.getElementById('subFilters');
+      const map = {
+        inicio: [{ id: 'all', label: 'Pasos 1-8' }, { id: 'juntas', label: 'Soportes Juntas' }, { id: 'extramurales', label: 'Extramurales' }],
+        cups: [{ id: 'all', label: 'Todos los CUPS' }, { id: 'reglas', label: 'Reglas Especiales' }],
+        meds: [{ id: 'all', label: 'Alertas Audimed' }, { id: 'proa', label: 'PROA Antibióticos' }],
+        uci: [{ id: 'all', label: 'Criterios UCI' }, { id: 'guias', label: 'Guías Clínicas' }],
+        contactos: [{ id: 'all', label: 'Directorio completo' }]
+      };
+      const items = map[currentTab] || [];
+      container.innerHTML = items.map(it =>
+        `<button class="chip ${currentSub === it.id ? 'active' : ''}" onclick="setSub('${it.id}')">${it.label}</button>`
+      ).join('');
+    }
+
+    function setSub(id) {
+      currentSub = id;
+      renderSubFilters();
+      render();
+    }
+
+    function matchesQuery(obj, q) {
+      if (!q) return true;
+      const lower = q.toLowerCase();
+      return Object.values(obj).some(v => String(v).toLowerCase().includes(lower));
+    }
+
+    function render() {
+      renderSubFilters();
+      const q = document.getElementById('searchInput').value.trim();
+      const out = document.getElementById('content');
+      let html = '';
+
+      if (currentTab === 'inicio') {
+        if (currentSub === 'all') {
+          const list = (DB.ruta || []).filter(r => r['Paso'] && !isNaN(parseInt(r['Paso'])) && matchesQuery(r, q));
+          html += `<div class="section-title">Ruta del Auditor <span class="count-badge">${list.length} pasos</span></div>`;
+          html += list.map(r => `
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">${r['Pregunta clave'] || 'Paso ' + r['Paso']}</span>
+                <span class="tag">Paso ${r['Paso']}</span>
+              </div>
+              <div class="card-body">${r['Qué verificar (regla)'] || ''}</div>
+              ${r['Acción si NO cumple / qué hacer'] ? `<div class="card-row"><strong>Acción:</strong> ${r['Acción si NO cumple / qué hacer']}</div>` : ''}
+            </div>`).join('');
+        } else if (currentSub === 'juntas') {
+          const list = (DB.juntas || []).filter(r => matchesQuery(r, q));
+          html += `<div class="section-title">Juntas y Cohortes <span class="count-badge">${list.length}</span></div>`;
+          html += list.map(r => `
+            <div class="card amber">
+              <div class="card-header">
+                <span class="card-title">${r['Junta / cohorte'] || ''}</span>
+                <span class="tag amber">${r['Tipo'] || 'Junta'}</span>
+              </div>
+              <div class="card-body">${r['Otros soportes / observaciones'] || 'Verificar orden médica, historia clínica e imágenes.'}</div>
+              ${r['Responsable'] ? `<div class="card-row"><strong>Responsable:</strong> ${r['Responsable']} ${r['Correo'] ? '• ' + r['Correo'] : ''}</div>` : ''}
+            </div>`).join('');
+        } else {
+          const list = (DB.extramurales || []).filter(r => matchesQuery(r, q));
+          html += `<div class="section-title">Programas Extramurales <span class="count-badge">${list.length}</span></div>`;
+          html += list.map(r => `
+            <div class="card green">
+              <div class="card-header">
+                <span class="card-title">${r['Tema'] || r['Programa'] || ''}</span>
+                <span class="tag green">${(r['Programa'] || '').split('–')[0].trim()}</span>
+              </div>
+              <div class="card-body">${r['Criterio / detalle'] || ''}</div>
+            </div>`).join('');
+        }
+      }
+
+      else if (currentTab === 'cups') {
+        if (currentSub === 'reglas') {
+          const list = (DB.reglasCups || []).filter(r => matchesQuery(r, q));
+          html += `<div class="section-title">Reglas Especiales CUPS <span class="count-badge">${list.length}</span></div>`;
+          html += list.map(r => `
+            <div class="card amber">
+              <div class="card-header">
+                <span class="card-title">${r['Procedimiento'] || ''}</span>
+                <span class="tag amber">${r['CUPS'] || ''}</span>
+              </div>
+              <div class="card-body">${r['Regla'] || ''}</div>
+              <button class="btn-copy" onclick="copyText('${r['CUPS']}')">Copiar CUPS</button>
+            </div>`).join('');
+        } else {
+          const list = (DB.cups || []).filter(r => matchesQuery(r, q));
+          const shown = list.slice(0, 60);
+          html += `<div class="section-title">CUPS Juntas/Cohortes <span class="count-badge">${list.length} encontrados</span></div>`;
+          html += shown.map(r => `
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">${r['Descripción'] || ''}</span>
+                <span class="tag">${r['CUPS'] || ''}</span>
+              </div>
+              <div class="card-row"><strong>Junta / Cohorte:</strong> ${r['Junta / cohorte'] || ''}</div>
+              <button class="btn-copy" onclick="copyText('${r['CUPS']}')">Copiar CUPS</button>
+            </div>`).join('');
+          if (list.length > 60) html += `<p style="text-align:center;font-size:0.78rem;color:#64748B;margin:12px 0;">Mostrando 60 de ${list.length}. Usa el buscador para filtrar un código específico.</p>`;
+        }
+      }
+
+      else if (currentTab === 'meds') {
+        if (currentSub === 'proa') {
+          const list = (DB.proa || []).filter(r => matchesQuery(r, q));
+          html += `<div class="section-title">PROA Antimicrobianos <span class="count-badge">${list.length}</span></div>`;
+          html += list.map(r => `
+            <div class="card red">
+              <div class="card-header">
+                <span class="card-title">${r['Medicamento'] || ''}</span>
+                <span class="tag red">${r['Estado de validación'] || 'PROA'}</span>
+              </div>
+              <div class="card-body"><strong>Indicación:</strong> ${r['Indicación'] || ''}</div>
+              <div class="card-row"><strong>Dosis:</strong> ${r['Dosis'] || ''}</div>
+              ${r['Interacción / precaución'] ? `<div class="card-row"><strong>Precaución:</strong> ${r['Interacción / precaución']}</div>` : ''}
+            </div>`).join('');
+        } else {
+          const list = (DB.meds || []).filter(r => matchesQuery(r, q));
+          html += `<div class="section-title">Medicamentos con Alerta <span class="count-badge">${list.length}</span></div>`;
+          html += list.map(r => `
+            <div class="card amber">
+              <div class="card-header">
+                <span class="card-title">${r['Medicamento'] || ''}</span>
+                <span class="tag amber">${r['Categoría'] || 'Alerta'}</span>
+              </div>
+              <div class="card-body">${r['Regla / acción'] || ''}</div>
+              ${r['Escalar a'] ? `<div class="card-row"><strong>Escalar a:</strong> ${r['Escalar a']}</div>` : ''}
+            </div>`).join('');
+        }
+      }
+
+      else if (currentTab === 'uci') {
+        if (currentSub === 'guias') {
+          const list = (DB.guias || []).filter(r => matchesQuery(r, q));
+          html += `<div class="section-title">Guías Clínicas 2026 <span class="count-badge">${list.length}</span></div>`;
+          html += list.map(r => `
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">${r['Subtema'] || r['Tema'] || ''}</span>
+                <span class="tag">${r['Tema'] || ''}</span>
+              </div>
+              <div class="card-body">${r['Criterio / indicación'] || ''}</div>
+            </div>`).join('');
+        } else {
+          const list = (DB.uci || []).filter(r => matchesQuery(r, q));
+          const shown = list.slice(0, 60);
+          html += `<div class="section-title">Criterios UCI <span class="count-badge">${list.length} criterios</span></div>`;
+          html += shown.map(r => `
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">${r['Sistema / categoría'] || ''}</span>
+                <span class="tag">${r['Unidad'] || 'UCI'}</span>
+              </div>
+              <div class="card-body">${r['Criterio'] || ''}</div>
+            </div>`).join('');
+          if (list.length > 60) html += `<p style="text-align:center;font-size:0.78rem;color:#64748B;margin:12px 0;">Mostrando 60 de ${list.length}. Usa el buscador para filtrar por sistema o unidad.</p>`;
+        }
+      }
+
+      else if (currentTab === 'contactos') {
+        const list = (DB.contactos || []).filter(r => matchesQuery(r, q));
+        html += `<div class="section-title">Directorio de Escalamiento <span class="count-badge">${list.length}</span></div>`;
+        html += list.map(r => `
+          <div class="card green">
+            <div class="card-header">
+              <span class="card-title">${r['Nombre'] || ''}</span>
+              <span class="tag green">${r['Tema'] || 'Escalamiento'}</span>
+            </div>
+            <div class="card-body">${r['Cuándo escalar'] || ''}</div>
+            ${r['Correo'] ? `<button class="btn-copy" onclick="copyText('${r['Correo']}')">Copiar: ${r['Correo']}</button>` : ''}
+            ${r['Teléfono'] ? `<div class="card-row"><strong>Tel:</strong> ${r['Teléfono']} ${r['Horario'] ? '• ' + r['Horario'] : ''}</div>` : ''}
+          </div>`).join('');
+      }
+
+      out.innerHTML = html || `<div class="state-box"><p>No se encontraron resultados para "<strong>${q}</strong>".</p></div>`;
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTab = btn.dataset.tab;
+        currentSub = 'all';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', () => render());
+
+    init();
+  </script>
+</body>
+</html>
