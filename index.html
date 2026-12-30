@@ -24,6 +24,8 @@
       --red-bg: #FEE2E2;
       --green: #059669;
       --green-bg: #D1FAE5;
+      --teal: #0F766E;
+      --teal-soft: #CCFBF1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -125,7 +127,7 @@
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     /* Content Area */
-    main { padding: 12px 16px; max-width: 740px; margin: 0 auto; }
+    main { padding: 12px 16px; max-width: 780px; margin: 0 auto; }
     .section-title { font-size: 0.82rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 8px; display: flex; justify-content: space-between; align-items: center; }
     .count-badge { background: var(--primary-soft); color: var(--primary); padding: 2px 8px; border-radius: 12px; font-size: 0.7rem; }
 
@@ -177,6 +179,85 @@
     .card-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 0.79rem; }
     .card-row strong { color: var(--primary); }
 
+    /* Estilos Organigrama Equipo */
+    .org-director {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(10, 58, 117, 0.06);
+    }
+    .org-director .org-role { font-size: 0.85rem; font-weight: 700; color: var(--primary); }
+    .org-director .org-name { font-size: 1rem; font-weight: 700; color: #0F172A; margin-top: 3px; }
+
+    .org-group-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 16px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .org-group-title.blue { color: var(--primary); }
+    .org-group-title.teal { color: var(--teal); }
+
+    .org-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+    }
+    .org-card.blue { border-left: 4px solid var(--primary-light); background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 36%); }
+    .org-card.teal { border-left: 4px solid var(--teal); background: linear-gradient(180deg, #ECFEFF 0%, #FFFFFF 36%); }
+    .org-card.dark { border-left: 4px solid var(--primary); }
+
+    .pillar-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .org-card h3 { font-size: 0.96rem; font-weight: 700; color: #0F172A; margin-bottom: 4px; }
+    .org-lead { font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .org-list { list-style: none; padding-left: 0; font-size: 0.82rem; color: #334155; }
+    .org-list li { padding: 3px 0; display: flex; align-items: center; gap: 6px; }
+    .org-list li::before { content: "•"; color: var(--primary-light); font-weight: 900; }
+
+    .regional-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (min-width: 560px) { .regional-grid { grid-template-columns: repeat(3, 1fr); } }
+    .regional-box {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .regional-box .reg-name { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+    .regional-box .reg-people { font-size: 0.75rem; color: #334155; line-height: 1.35; }
+
+    .lines-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .lines-table tr { border-bottom: 1px solid #E2E8F0; }
+    .lines-table tr:last-child { border-bottom: none; }
+    .lines-table td { padding: 7px 4px; font-size: 0.81rem; vertical-align: top; line-height: 1.35; }
+    .lines-table td:first-child { font-weight: 700; color: #0F172A; width: 42%; padding-right: 8px; }
+    .lines-table td:last-child { color: #334155; }
+
     .btn-copy {
       margin-top: 8px;
       display: inline-flex;
@@ -209,16 +290,16 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 4px 10px;
+      padding: 8px 2px 10px;
       z-index: 60;
       box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
     }
     .nav-item {
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      color: var(--text-muted); font-size: 0.66rem; font-weight: 600;
+      color: var(--text-muted); font-size: 0.62rem; font-weight: 600;
       cursor: pointer; border: none; background: none; flex: 1;
     }
-    .nav-item i { width: 20px; height: 20px; }
+    .nav-item i { width: 19px; height: 19px; }
     .nav-item.active { color: var(--primary); }
 
     /* Toast */
@@ -271,6 +352,9 @@
     </button>
     <button class="nav-item" data-tab="uci">
       <i data-lucide="activity"></i><span>UCI</span>
+    </button>
+    <button class="nav-item" data-tab="equipo">
+      <i data-lucide="network"></i><span>Equipo</span>
     </button>
     <button class="nav-item" data-tab="contactos">
       <i data-lucide="phone-call"></i><span>Escalar</span>
@@ -408,7 +492,7 @@
         }
       }
 
-      // 2. CUPS (JUNTA / COHORTE Y REGLAS ESPECIALES)
+      // 2. CUPS
       if (cCUPS) {
         const jHits = (DB.cups || []).filter(r => normCode(r['CUPS']).includes(cCUPS));
         const rHits = (DB.reglasCups || []).filter(r => normCode(r['CUPS']).includes(cCUPS));
@@ -491,6 +575,112 @@
       box.innerHTML = html;
     }
 
+    function renderEquipo() {
+      const showTrans = currentSub === 'all' || currentSub === 'transversal';
+      const showLineas = currentSub === 'all' || currentSub === 'lineas';
+      let html = `
+        <div class="org-director">
+          <div class="org-role">Directora Nacional Estratégica de Auditoría Hospitalaria</div>
+          <div class="org-name">Dra. Yenny Girón Gallego</div>
+        </div>
+      `;
+
+      if (showTrans) {
+        html += `
+          <div class="org-group-title blue">Gestión Transversal de Impacto</div>
+
+          <div class="org-card blue">
+            <h3>Gestión de Información (DATA)</h3>
+            <div class="org-lead">Líder: Jefe Fabian Jahir Peña Diaz</div>
+            <ul class="org-list">
+              <li>Ana Isabel Vargas Aguirre</li>
+              <li>Angie Paola Diaz Zamudio</li>
+              <li>Kelly Julieth Farias Ibarguen</li>
+              <li>Angie Stephania Sánchez</li>
+            </ul>
+          </div>
+
+          <div class="org-card blue">
+            <span class="pillar-badge">Pilar articulador con regionales</span>
+            <h3>Gestión Clínica RH y Seguimientos</h3>
+            <div class="org-lead">Directora Gestión Clínica – Líder: Dra. Ingry Suarez</div>
+            <div class="card-body"><strong>Apoyo:</strong> Dra. Carolina Rojas</div>
+          </div>
+
+          <div class="org-card blue">
+            <span class="pillar-badge">Pilar articulador con AP</span>
+            <h3>Evitabilidad y Apoyo Variabilidad</h3>
+            <div class="regional-grid">
+              <div class="regional-box">
+                <div class="reg-name">Bogotá</div>
+                <div class="reg-people">Jefe Sirley Obregón</div>
+              </div>
+              <div class="regional-box">
+                <div class="reg-name">Barranquilla</div>
+                <div class="reg-people">Dra. Ketty Arrieta<br>Jefe Arelis Roca</div>
+              </div>
+              <div class="regional-box">
+                <div class="reg-name">Bucaramanga</div>
+                <div class="reg-people">Dr. Paulo Contreras</div>
+              </div>
+              <div class="regional-box">
+                <div class="reg-name">Cali</div>
+                <div class="reg-people">Jefe Johanna García<br>Jefe Nagibe Leyton</div>
+              </div>
+              <div class="regional-box">
+                <div class="reg-name">Centro Oriente</div>
+                <div class="reg-people">Dr. Juan José Vanegas<br>Jefe Angie Quiñonez</div>
+              </div>
+              <div class="regional-box">
+                <div class="reg-name">Medellín</div>
+                <div class="reg-people">Jefe Jenny Pérez</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="org-card dark">
+            <span class="pillar-badge">Pilar articulador con procesos de apoyo</span>
+            <h3>Condicionantes de Egresos – GRETA</h3>
+            <ul class="org-list">
+              <li>Jefe Janneth Novoa</li>
+              <li>Dra. Milena Daza</li>
+            </ul>
+          </div>
+        `;
+      }
+
+      if (showLineas) {
+        html += `
+          <div class="org-group-title teal">Gestión por Líneas de Impacto</div>
+
+          <div class="org-card teal">
+            <h3>Gestión Estratégica Eventos Hospitalarios</h3>
+            <table class="lines-table">
+              <tr><td>Cirugía Cardiovascular</td><td>Dr. Andrés Gómez | Médica de apoyo: Dra. Camila Aguirre</td></tr>
+              <tr><td>Neurocirugía</td><td>Dra. Diana Leguizamo | Médica de apoyo: Dra. Camila Aguirre</td></tr>
+              <tr><td>Cáncer - Trasplante - Congénita</td><td>Dra. Vanesa Blanco</td></tr>
+              <tr><td>Reemplazo Articular - Quemados</td><td>Dra. Kelly Zúñiga</td></tr>
+              <tr><td>Crítico (Adulto, Neonatal, Pediátrico)</td><td>Dr. Silvio Salcedo (Adulto - Neonatal) | Dra. Kelly Zúñiga (Pediátrico)</td></tr>
+              <tr><td>Quirúrgico - Obstetricia</td><td>Dra. Catalina Arévalo | Inst. Stephanny Benitez</td></tr>
+              <tr><td>Médica - Psiquiátrica</td><td>Karoll Martinez (líder equipo evitabilidad)</td></tr>
+            </table>
+          </div>
+
+          <div class="org-card teal">
+            <h3>Gestión Especialistas: Pares de apoyo técnico</h3>
+            <div class="card-body">4 pares especialistas directos y 3 compartidos con el pool de alto costo (VP Riesgo).</div>
+          </div>
+
+          <div class="org-card">
+            <h3>CUENTAS</h3>
+            <div class="card-body">Gestión articulada con el equipo de dirección ambulatoria. Enfocado en cuentas de ámbito hospitalario (medida de control, seguimiento y resultado).</div>
+          </div>
+        `;
+      }
+
+      return html;
+    }
+
     function renderSubFilters() {
       const container = document.getElementById('subFilters');
       if (currentTab === 'buscador') { container.innerHTML = ''; return; }
@@ -499,6 +689,7 @@
         cups: [{ id: 'all', label: 'Todos los CUPS' }, { id: 'reglas', label: 'Reglas Especiales' }],
         meds: [{ id: 'all', label: 'Alertas Audimed' }, { id: 'proa', label: 'PROA Antibióticos' }],
         uci: [{ id: 'all', label: 'Criterios UCI' }, { id: 'guias', label: 'Guías Clínicas' }],
+        equipo: [{ id: 'all', label: 'Todo el organigrama' }, { id: 'transversal', label: 'Transversal' }, { id: 'lineas', label: 'Por Líneas' }],
         contactos: [{ id: 'all', label: 'Directorio completo' }]
       };
       const items = map[currentTab] || [];
@@ -516,7 +707,7 @@
     }
 
     function render() {
-      document.getElementById('globalSearchWrap').style.display = currentTab === 'buscador' ? 'none' : 'block';
+      document.getElementById('globalSearchWrap').style.display = (currentTab === 'buscador' || currentTab === 'equipo') ? 'none' : 'block';
       renderSubFilters();
       const q = document.getElementById('searchInput').value.trim();
       const out = document.getElementById('content');
@@ -550,6 +741,11 @@
           <div id="buscadorResults"></div>
         `;
         renderBuscadorResults();
+        return;
+      }
+
+      if (currentTab === 'equipo') {
+        out.innerHTML = renderEquipo();
         return;
       }
 
