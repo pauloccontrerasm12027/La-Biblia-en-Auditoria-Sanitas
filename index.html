@@ -33,31 +33,74 @@
     header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #fff;
-      padding: 18px 16px 20px;
+      padding: 16px 16px 18px;
       position: sticky;
       top: 0;
       z-index: 50;
       box-shadow: 0 4px 12px rgba(10, 58, 117, 0.2);
     }
-    .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.2px; }
-    .brand p { font-size: 0.75rem; opacity: 0.85; margin-top: 2px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .brand h1 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.2px; }
+    .brand p { font-size: 0.74rem; opacity: 0.88; margin-top: 2px; }
     .badge-status { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; }
 
-    /* Search Bar */
+    /* Search Bar Global (se oculta en la pestaña Buscador porque tiene sus 4 campos) */
     .search-box { position: relative; }
     .search-box input {
       width: 100%;
-      padding: 11px 14px 11px 40px;
+      padding: 10px 14px 10px 38px;
       border-radius: 12px;
       border: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: #fff;
       color: var(--text);
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
       outline: none;
     }
-    .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--primary-light); width: 18px; height: 18px; }
+    .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--primary-light); width: 17px; height: 17px; }
+
+    /* Panel del Buscador con Alertas */
+    .buscador-panel {
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(10, 58, 117, 0.08);
+      border: 1px solid #DBEAFE;
+    }
+    .buscador-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-clear {
+      background: var(--bg);
+      color: var(--text-muted);
+      border: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .input-grid { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      font-size: 0.88rem;
+      outline: none;
+      background: #F8FAFC;
+      transition: all 0.2s;
+    }
+    .field input:focus { border-color: var(--primary-light); background: #fff; box-shadow: 0 0 0 3px rgba(19, 99, 198, 0.12); }
 
     /* Filter Chips */
     .chips-container {
@@ -74,25 +117,40 @@
       border-radius: 20px;
       background: #fff;
       border: 1px solid var(--border);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.2s;
     }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     /* Content Area */
-    main { padding: 12px 16px; max-width: 720px; margin: 0 auto; }
-    .section-title { font-size: 0.85rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin: 8px 0 12px; display: flex; justify-content: space-between; align-items: center; }
-    .count-badge { background: var(--primary-soft); color: var(--primary); padding: 2px 8px; border-radius: 12px; font-size: 0.72rem; }
+    main { padding: 12px 16px; max-width: 740px; margin: 0 auto; }
+    .section-title { font-size: 0.82rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 8px; display: flex; justify-content: space-between; align-items: center; }
+    .count-badge { background: var(--primary-soft); color: var(--primary); padding: 2px 8px; border-radius: 12px; font-size: 0.7rem; }
+
+    /* Alert Banner */
+    .alert-banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.35;
+    }
+    .alert-banner.ok { background: var(--green-bg); color: #065F46; border-left: 4px solid var(--green); }
+    .alert-banner.warn { background: var(--amber-bg); color: #92400E; border-left: 4px solid var(--amber); }
+    .alert-banner.danger { background: var(--red-bg); color: #991B1B; border-left: 4px solid var(--red); }
 
     /* Cards */
     .card {
       background: var(--card);
       border-radius: 14px;
       padding: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
       border-left: 4px solid var(--primary-light);
     }
@@ -101,9 +159,9 @@
     .card.green { border-left-color: var(--green); }
 
     .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-    .card-title { font-size: 0.95rem; font-weight: 700; color: var(--primary); line-height: 1.3; }
+    .card-title { font-size: 0.93rem; font-weight: 700; color: var(--primary); line-height: 1.3; }
     .tag {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
@@ -115,8 +173,8 @@
     .tag.red { background: var(--red-bg); color: var(--red); }
     .tag.green { background: var(--green-bg); color: var(--green); }
 
-    .card-body { font-size: 0.84rem; color: #334155; line-height: 1.45; }
-    .card-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 0.8rem; }
+    .card-body { font-size: 0.83rem; color: #334155; line-height: 1.45; }
+    .card-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 0.79rem; }
     .card-row strong { color: var(--primary); }
 
     .btn-copy {
@@ -129,16 +187,15 @@
       border: none;
       padding: 6px 10px;
       border-radius: 8px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-copy:active { opacity: 0.7; }
 
     /* Loading & Empty States */
-    .state-box { text-align: center; padding: 48px 20px; color: var(--text-muted); }
+    .state-box { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.88rem; }
     .spinner {
-      width: 36px; height: 36px; border: 4px solid var(--primary-soft);
+      width: 34px; height: 34px; border: 4px solid var(--primary-soft);
       border-top-color: var(--primary); border-radius: 50%;
       animation: spin 0.8s linear infinite; margin: 0 auto 12px;
     }
@@ -158,17 +215,17 @@
     }
     .nav-item {
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      color: var(--text-muted); font-size: 0.68rem; font-weight: 600;
+      color: var(--text-muted); font-size: 0.66rem; font-weight: 600;
       cursor: pointer; border: none; background: none; flex: 1;
     }
     .nav-item i { width: 20px; height: 20px; }
     .nav-item.active { color: var(--primary); }
 
-    /* Toast Notification */
+    /* Toast */
     #toast {
       position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
       background: #0F172A; color: #fff; padding: 8px 16px; border-radius: 20px;
-      font-size: 0.8rem; font-weight: 600; opacity: 0; pointer-events: none;
+      font-size: 0.78rem; font-weight: 600; opacity: 0; pointer-events: none;
       transition: opacity 0.25s; z-index: 100;
     }
     #toast.show { opacity: 1; }
@@ -184,9 +241,9 @@
       </div>
       <span class="badge-status" id="statusBadge">Cargando...</span>
     </div>
-    <div class="search-box">
+    <div class="search-box" id="globalSearchWrap" style="display:none;">
       <i data-lucide="search"></i>
-      <input type="text" id="searchInput" placeholder="Buscar CUPS, medicamento, criterio UCI..." autocomplete="off" />
+      <input type="text" id="searchInput" placeholder="Filtrar en esta sección..." autocomplete="off" />
     </div>
   </header>
 
@@ -195,22 +252,25 @@
   <main id="content">
     <div class="state-box">
       <div class="spinner"></div>
-      <p>Cargando base de datos desde Excel...</p>
+      <p>Cargando todas las hojas y alertas desde Excel...</p>
     </div>
   </main>
 
   <nav>
-    <button class="nav-item active" data-tab="inicio">
+    <button class="nav-item active" data-tab="buscador">
+      <i data-lucide="search"></i><span>Buscar</span>
+    </button>
+    <button class="nav-item" data-tab="inicio">
       <i data-lucide="compass"></i><span>Ruta</span>
     </button>
     <button class="nav-item" data-tab="cups">
-      <i data-lucide="file-check"></i><span>CUPS/Juntas</span>
+      <i data-lucide="file-check"></i><span>CUPS</span>
     </button>
     <button class="nav-item" data-tab="meds">
-      <i data-lucide="pill"></i><span>Meds/PROA</span>
+      <i data-lucide="pill"></i><span>Meds</span>
     </button>
     <button class="nav-item" data-tab="uci">
-      <i data-lucide="activity"></i><span>UCI/Guías</span>
+      <i data-lucide="activity"></i><span>UCI</span>
     </button>
     <button class="nav-item" data-tab="contactos">
       <i data-lucide="phone-call"></i><span>Escalar</span>
@@ -222,10 +282,22 @@
   <script>
     const EXCEL_FILE = 'BIBLIA_AUDITORIA_CONCURRENTE_2026.xlsx';
     let DB = {};
-    let currentTab = 'inicio';
+    let currentTab = 'buscador';
     let currentSub = 'all';
 
-    // Utilidad para leer una hoja saltando filas de título
+    // Valores del Buscador con Alertas
+    let qCIE = '';
+    let qCUPS = '';
+    let qMED = '';
+    let qKEY = '';
+
+    function norm(s) {
+      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+    function normCode(s) {
+      return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').trim();
+    }
+
     function parseSheet(workbook, name, headerRowIndex = 4) {
       const sheet = workbook.Sheets[name];
       if (!sheet) return [];
@@ -249,7 +321,7 @@
       lucide.createIcons();
       try {
         const res = await fetch(EXCEL_FILE);
-        if (!res.ok) throw new Error('No se encontró el archivo Excel en el repositorio.');
+        if (!res.ok) throw new Error('No se encontró el archivo Excel.');
         const buf = await res.arrayBuffer();
         const wb = XLSX.read(buf, { type: 'array' });
 
@@ -260,18 +332,20 @@
         DB.uci = parseSheet(wb, 'UCI CRITERIOS', 4);
         DB.meds = parseSheet(wb, 'MEDICAMENTOS ALERTA', 4);
         DB.proa = parseSheet(wb, 'PROA ANTIBIOTICOS', 4);
+        DB.medCond = parseSheet(wb, 'MED CONDICIONADOS', 4);
+        DB.cie10 = parseSheet(wb, 'CIE10', 4);
         DB.guias = parseSheet(wb, 'GUIAS CLINICAS', 4);
         DB.extramurales = parseSheet(wb, 'EXTRAMURALES', 4);
         DB.contactos = parseSheet(wb, 'CONTACTOS', 4);
 
-        document.getElementById('statusBadge').textContent = 'Actualizado';
+        document.getElementById('statusBadge').textContent = 'Listo';
         render();
       } catch (err) {
         document.getElementById('statusBadge').textContent = 'Error';
         document.getElementById('content').innerHTML = `
           <div class="state-box">
             <p style="color:#DC2626;font-weight:700;">Error al cargar ${EXCEL_FILE}</p>
-            <p style="margin-top:6px;font-size:0.82rem;">Verifica que el archivo Excel esté en la misma carpeta que index.html en GitHub Pages.</p>
+            <p style="margin-top:6px;font-size:0.8rem;">Verifica que el archivo Excel esté en la misma carpeta que index.html.</p>
           </div>`;
       }
     }
@@ -284,8 +358,142 @@
       });
     }
 
+    function clearBuscador() {
+      qCIE = ''; qCUPS = ''; qMED = ''; qKEY = '';
+      renderBuscadorResults();
+      ['inpCIE', 'inpCUPS', 'inpMED', 'inpKEY'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+    }
+
+    function renderBuscadorResults() {
+      const box = document.getElementById('buscadorResults');
+      if (!box) return;
+      let html = '';
+
+      const cCIE = normCode(qCIE);
+      const cCUPS = normCode(qCUPS);
+      const cMED = norm(qMED);
+      const cKEY = norm(qKEY);
+
+      if (!cCIE && !cCUPS && !cMED && !cKEY) {
+        box.innerHTML = `<div class="state-box" style="padding:26px 16px;">Escribe un <strong>CIE-10</strong>, <strong>CUPS</strong>, <strong>Medicamento</strong> o <strong>Palabra clave</strong> arriba para consultar alertas en segundos.</div>`;
+        return;
+      }
+
+      // 1. DIAGNÓSTICO CIE-10
+      if (cCIE) {
+        const cieHit = (DB.cie10 || []).find(r => normCode(r['Código']) === cCIE);
+        const condHits = (DB.medCond || []).filter(r => normCode(r['CIE-10']) === cCIE);
+        html += `<div class="section-title">1. Diagnóstico CIE-10 <span class="count-badge">${qCIE.toUpperCase()}</span></div>`;
+        if (cieHit) {
+          html += `<div class="card">
+            <div class="card-header"><span class="card-title">${cieHit['Descripción']}</span><span class="tag">${cieHit['Código']}</span></div>
+            <div class="card-body"><strong>Capítulo:</strong> ${cieHit['Nombre capítulo'] || ''}</div>
+          </div>`;
+        } else {
+          html += `<div class="alert-banner warn">Código CIE-10 "${qCIE.toUpperCase()}" no encontrado en el catálogo.</div>`;
+        }
+        if (condHits.length > 0) {
+          html += `<div class="alert-banner warn">⚠ Este diagnóstico tiene ${condHits.length} medicamento(s) condicionado(s) en la guía PBS 2019.</div>`;
+          html += condHits.slice(0, 15).map(r => `
+            <div class="card amber">
+              <div class="card-header"><span class="card-title">${r['Principio activo']}</span><span class="tag amber">${r['Código ATC'] || 'PBS'}</span></div>
+              <div class="card-body"><strong>Indicación:</strong> ${r['Indicación'] || ''}</div>
+              <div class="card-row"><strong>Condición:</strong> ${r['Condición a tener en cuenta (PBS 2019)'] || ''}</div>
+            </div>`).join('');
+        } else if (cieHit) {
+          html += `<div class="alert-banner ok">✓ El diagnóstico no aparece en la guía de medicamentos condicionados.</div>`;
+        }
+      }
+
+      // 2. CUPS (JUNTA / COHORTE Y REGLAS ESPECIALES)
+      if (cCUPS) {
+        const jHits = (DB.cups || []).filter(r => normCode(r['CUPS']).includes(cCUPS));
+        const rHits = (DB.reglasCups || []).filter(r => normCode(r['CUPS']).includes(cCUPS));
+        html += `<div class="section-title">2. Procedimiento CUPS <span class="count-badge">${qCUPS}</span></div>`;
+        if (rHits.length > 0) {
+          html += `<div class="alert-banner danger">🚨 Este CUPS tiene regla especial de marcación / liberación.</div>`;
+          html += rHits.map(r => `
+            <div class="card red">
+              <div class="card-header"><span class="card-title">${r['Procedimiento']}</span><span class="tag red">${r['CUPS']}</span></div>
+              <div class="card-body">${r['Regla']}</div>
+              <button class="btn-copy" onclick="copyText('${r['CUPS']}')">Copiar CUPS</button>
+            </div>`).join('');
+        }
+        if (jHits.length > 0) {
+          html += `<div class="alert-banner warn">⚠ Pasa a Junta o Cohorte (${jHits.length} coincidencia/s).</div>`;
+          html += jHits.slice(0, 10).map(r => `
+            <div class="card amber">
+              <div class="card-header"><span class="card-title">${r['Descripción']}</span><span class="tag amber">${r['CUPS']}</span></div>
+              <div class="card-row"><strong>Junta / Cohorte:</strong> ${r['Junta / cohorte']}</div>
+              <button class="btn-copy" onclick="copyText('${r['CUPS']}')">Copiar CUPS</button>
+            </div>`).join('');
+        }
+        if (rHits.length === 0 && jHits.length === 0) {
+          html += `<div class="alert-banner ok">✓ El CUPS "${qCUPS}" no tiene alerta de junta ni regla especial registrada.</div>`;
+        }
+      }
+
+      // 3. MEDICAMENTO
+      if (cMED) {
+        const mAlerts = (DB.meds || []).filter(r => norm(r['Medicamento']).includes(cMED));
+        const pHits = (DB.proa || []).filter(r => norm(r['Medicamento']).includes(cMED));
+        const mcHits = (DB.medCond || []).filter(r => norm(r['Principio activo']).includes(cMED));
+        html += `<div class="section-title">3. Medicamento <span class="count-badge">${qMED}</span></div>`;
+        if (mAlerts.length > 0) {
+          html += `<div class="alert-banner danger">🚨 Alerta en Audimed (${mAlerts.length} regla/s).</div>`;
+          html += mAlerts.map(r => `
+            <div class="card red">
+              <div class="card-header"><span class="card-title">${r['Medicamento']}</span><span class="tag red">${r['Categoría'] || 'Alerta'}</span></div>
+              <div class="card-body">${r['Regla / acción']}</div>
+              ${r['Escalar a'] ? `<div class="card-row"><strong>Escalar a:</strong> ${r['Escalar a']}</div>` : ''}
+            </div>`).join('');
+        }
+        if (pHits.length > 0) {
+          html += pHits.map(r => `
+            <div class="card amber">
+              <div class="card-header"><span class="card-title">${r['Medicamento']}</span><span class="tag amber">PROA</span></div>
+              <div class="card-body"><strong>Indicación:</strong> ${r['Indicación']}</div>
+              <div class="card-row"><strong>Dosis:</strong> ${r['Dosis']}</div>
+            </div>`).join('');
+        }
+        if (mcHits.length > 0) {
+          html += `<div class="alert-banner warn">⚠ Tiene ${mcHits.length} diagnóstico(s) condicionado(s) en PBS 2019 (mostrando hasta 10).</div>`;
+          html += mcHits.slice(0, 10).map(r => `
+            <div class="card">
+              <div class="card-header"><span class="card-title">${r['Principio activo']}</span><span class="tag">${r['CIE-10']}</span></div>
+              <div class="card-body">${r['Descripción del diagnóstico']}</div>
+              <div class="card-row"><strong>Condición:</strong> ${r['Condición a tener en cuenta (PBS 2019)']}</div>
+            </div>`).join('');
+        }
+        if (mAlerts.length === 0 && pHits.length === 0 && mcHits.length === 0) {
+          html += `<div class="alert-banner ok">✓ "${qMED}" no presenta alertas en Audimed, PROA ni condicionados.</div>`;
+        }
+      }
+
+      // 4. PALABRA CLAVE DE DIAGNÓSTICO
+      if (cKEY) {
+        const kHits = (DB.cie10 || []).filter(r => norm(r['Descripción']).includes(cKEY));
+        html += `<div class="section-title">4. Coincidencias CIE-10 <span class="count-badge">${kHits.length}</span></div>`;
+        if (kHits.length > 0) {
+          html += kHits.slice(0, 15).map(r => `
+            <div class="card">
+              <div class="card-header"><span class="card-title">${r['Descripción']}</span><span class="tag">${r['Código']}</span></div>
+              <button class="btn-copy" onclick="document.getElementById('inpCIE').value='${r['Código']}';qCIE='${r['Código']}';renderBuscadorResults();">Revisar alertas de ${r['Código']}</button>
+            </div>`).join('');
+        } else {
+          html += `<div class="alert-banner warn">No se encontraron diagnósticos con "${qKEY}".</div>`;
+        }
+      }
+
+      box.innerHTML = html;
+    }
+
     function renderSubFilters() {
       const container = document.getElementById('subFilters');
+      if (currentTab === 'buscador') { container.innerHTML = ''; return; }
       const map = {
         inicio: [{ id: 'all', label: 'Pasos 1-8' }, { id: 'juntas', label: 'Soportes Juntas' }, { id: 'extramurales', label: 'Extramurales' }],
         cups: [{ id: 'all', label: 'Todos los CUPS' }, { id: 'reglas', label: 'Reglas Especiales' }],
@@ -299,169 +507,143 @@
       ).join('');
     }
 
-    function setSub(id) {
-      currentSub = id;
-      renderSubFilters();
-      render();
-    }
+    function setSub(id) { currentSub = id; renderSubFilters(); render(); }
 
     function matchesQuery(obj, q) {
       if (!q) return true;
-      const lower = q.toLowerCase();
-      return Object.values(obj).some(v => String(v).toLowerCase().includes(lower));
+      const lower = norm(q);
+      return Object.values(obj).some(v => norm(v).includes(lower));
     }
 
     function render() {
+      document.getElementById('globalSearchWrap').style.display = currentTab === 'buscador' ? 'none' : 'block';
       renderSubFilters();
       const q = document.getElementById('searchInput').value.trim();
       const out = document.getElementById('content');
-      let html = '';
 
+      if (currentTab === 'buscador') {
+        out.innerHTML = `
+          <div class="buscador-panel">
+            <div class="buscador-title">
+              <span>⚡ BUSCADOR CON ALERTAS</span>
+              <button class="btn-clear" onclick="clearBuscador()">Limpiar</button>
+            </div>
+            <div class="input-grid">
+              <div class="field">
+                <label>CIE-10 (ej. J189 o N390)</label>
+                <input id="inpCIE" type="text" placeholder="Ej: N390" value="${qCIE}" oninput="qCIE=this.value;renderBuscadorResults();" />
+              </div>
+              <div class="field">
+                <label>CUPS (ej. 876122)</label>
+                <input id="inpCUPS" type="text" placeholder="Ej: 876122" value="${qCUPS}" oninput="qCUPS=this.value;renderBuscadorResults();" />
+              </div>
+              <div class="field">
+                <label>Medicamento (nombre o parte)</label>
+                <input id="inpMED" type="text" placeholder="Ej: TRASTUZUMAB" value="${qMED}" oninput="qMED=this.value;renderBuscadorResults();" />
+              </div>
+              <div class="field">
+                <label>Palabra clave diagnóstico</label>
+                <input id="inpKEY" type="text" placeholder="Ej: NEUMONIA" value="${qKEY}" oninput="qKEY=this.value;renderBuscadorResults();" />
+              </div>
+            </div>
+          </div>
+          <div id="buscadorResults"></div>
+        `;
+        renderBuscadorResults();
+        return;
+      }
+
+      let html = '';
       if (currentTab === 'inicio') {
         if (currentSub === 'all') {
           const list = (DB.ruta || []).filter(r => r['Paso'] && !isNaN(parseInt(r['Paso'])) && matchesQuery(r, q));
           html += `<div class="section-title">Ruta del Auditor <span class="count-badge">${list.length} pasos</span></div>`;
-          html += list.map(r => `
-            <div class="card">
-              <div class="card-header">
-                <span class="card-title">${r['Pregunta clave'] || 'Paso ' + r['Paso']}</span>
-                <span class="tag">Paso ${r['Paso']}</span>
-              </div>
-              <div class="card-body">${r['Qué verificar (regla)'] || ''}</div>
-              ${r['Acción si NO cumple / qué hacer'] ? `<div class="card-row"><strong>Acción:</strong> ${r['Acción si NO cumple / qué hacer']}</div>` : ''}
-            </div>`).join('');
+          html += list.map(r => `<div class="card">
+            <div class="card-header"><span class="card-title">${r['Pregunta clave'] || ''}</span><span class="tag">Paso ${r['Paso']}</span></div>
+            <div class="card-body">${r['Qué verificar (regla)'] || ''}</div>
+            ${r['Acción si NO cumple / qué hacer'] ? `<div class="card-row"><strong>Acción:</strong> ${r['Acción si NO cumple / qué hacer']}</div>` : ''}
+          </div>`).join('');
         } else if (currentSub === 'juntas') {
           const list = (DB.juntas || []).filter(r => matchesQuery(r, q));
           html += `<div class="section-title">Juntas y Cohortes <span class="count-badge">${list.length}</span></div>`;
-          html += list.map(r => `
-            <div class="card amber">
-              <div class="card-header">
-                <span class="card-title">${r['Junta / cohorte'] || ''}</span>
-                <span class="tag amber">${r['Tipo'] || 'Junta'}</span>
-              </div>
-              <div class="card-body">${r['Otros soportes / observaciones'] || 'Verificar orden médica, historia clínica e imágenes.'}</div>
-              ${r['Responsable'] ? `<div class="card-row"><strong>Responsable:</strong> ${r['Responsable']} ${r['Correo'] ? '• ' + r['Correo'] : ''}</div>` : ''}
-            </div>`).join('');
+          html += list.map(r => `<div class="card amber">
+            <div class="card-header"><span class="card-title">${r['Junta / cohorte'] || ''}</span><span class="tag amber">${r['Tipo'] || 'Junta'}</span></div>
+            <div class="card-body">${r['Otros soportes / observaciones'] || 'Verificar orden médica, historia clínica e imágenes.'}</div>
+            ${r['Responsable'] ? `<div class="card-row"><strong>Responsable:</strong> ${r['Responsable']} ${r['Correo'] ? '• ' + r['Correo'] : ''}</div>` : ''}
+          </div>`).join('');
         } else {
           const list = (DB.extramurales || []).filter(r => matchesQuery(r, q));
           html += `<div class="section-title">Programas Extramurales <span class="count-badge">${list.length}</span></div>`;
-          html += list.map(r => `
-            <div class="card green">
-              <div class="card-header">
-                <span class="card-title">${r['Tema'] || r['Programa'] || ''}</span>
-                <span class="tag green">${(r['Programa'] || '').split('–')[0].trim()}</span>
-              </div>
-              <div class="card-body">${r['Criterio / detalle'] || ''}</div>
-            </div>`).join('');
+          html += list.map(r => `<div class="card green">
+            <div class="card-header"><span class="card-title">${r['Tema'] || r['Programa'] || ''}</span><span class="tag green">${(r['Programa'] || '').split('–')[0].trim()}</span></div>
+            <div class="card-body">${r['Criterio / detalle'] || ''}</div>
+          </div>`).join('');
         }
-      }
-
-      else if (currentTab === 'cups') {
+      } else if (currentTab === 'cups') {
         if (currentSub === 'reglas') {
           const list = (DB.reglasCups || []).filter(r => matchesQuery(r, q));
           html += `<div class="section-title">Reglas Especiales CUPS <span class="count-badge">${list.length}</span></div>`;
-          html += list.map(r => `
-            <div class="card amber">
-              <div class="card-header">
-                <span class="card-title">${r['Procedimiento'] || ''}</span>
-                <span class="tag amber">${r['CUPS'] || ''}</span>
-              </div>
-              <div class="card-body">${r['Regla'] || ''}</div>
-              <button class="btn-copy" onclick="copyText('${r['CUPS']}')">Copiar CUPS</button>
-            </div>`).join('');
+          html += list.map(r => `<div class="card amber">
+            <div class="card-header"><span class="card-title">${r['Procedimiento'] || ''}</span><span class="tag amber">${r['CUPS'] || ''}</span></div>
+            <div class="card-body">${r['Regla'] || ''}</div>
+            <button class="btn-copy" onclick="copyText('${r['CUPS']}')">Copiar CUPS</button>
+          </div>`).join('');
         } else {
           const list = (DB.cups || []).filter(r => matchesQuery(r, q));
-          const shown = list.slice(0, 60);
-          html += `<div class="section-title">CUPS Juntas/Cohortes <span class="count-badge">${list.length} encontrados</span></div>`;
-          html += shown.map(r => `
-            <div class="card">
-              <div class="card-header">
-                <span class="card-title">${r['Descripción'] || ''}</span>
-                <span class="tag">${r['CUPS'] || ''}</span>
-              </div>
-              <div class="card-row"><strong>Junta / Cohorte:</strong> ${r['Junta / cohorte'] || ''}</div>
-              <button class="btn-copy" onclick="copyText('${r['CUPS']}')">Copiar CUPS</button>
-            </div>`).join('');
-          if (list.length > 60) html += `<p style="text-align:center;font-size:0.78rem;color:#64748B;margin:12px 0;">Mostrando 60 de ${list.length}. Usa el buscador para filtrar un código específico.</p>`;
+          html += `<div class="section-title">CUPS Juntas/Cohortes <span class="count-badge">${list.length}</span></div>`;
+          html += list.slice(0, 60).map(r => `<div class="card">
+            <div class="card-header"><span class="card-title">${r['Descripción'] || ''}</span><span class="tag">${r['CUPS'] || ''}</span></div>
+            <div class="card-row"><strong>Junta / Cohorte:</strong> ${r['Junta / cohorte'] || ''}</div>
+            <button class="btn-copy" onclick="copyText('${r['CUPS']}')">Copiar CUPS</button>
+          </div>`).join('');
         }
-      }
-
-      else if (currentTab === 'meds') {
+      } else if (currentTab === 'meds') {
         if (currentSub === 'proa') {
           const list = (DB.proa || []).filter(r => matchesQuery(r, q));
           html += `<div class="section-title">PROA Antimicrobianos <span class="count-badge">${list.length}</span></div>`;
-          html += list.map(r => `
-            <div class="card red">
-              <div class="card-header">
-                <span class="card-title">${r['Medicamento'] || ''}</span>
-                <span class="tag red">${r['Estado de validación'] || 'PROA'}</span>
-              </div>
-              <div class="card-body"><strong>Indicación:</strong> ${r['Indicación'] || ''}</div>
-              <div class="card-row"><strong>Dosis:</strong> ${r['Dosis'] || ''}</div>
-              ${r['Interacción / precaución'] ? `<div class="card-row"><strong>Precaución:</strong> ${r['Interacción / precaución']}</div>` : ''}
-            </div>`).join('');
+          html += list.map(r => `<div class="card red">
+            <div class="card-header"><span class="card-title">${r['Medicamento'] || ''}</span><span class="tag red">${r['Estado de validación'] || 'PROA'}</span></div>
+            <div class="card-body"><strong>Indicación:</strong> ${r['Indicación'] || ''}</div>
+            <div class="card-row"><strong>Dosis:</strong> ${r['Dosis'] || ''}</div>
+          </div>`).join('');
         } else {
           const list = (DB.meds || []).filter(r => matchesQuery(r, q));
           html += `<div class="section-title">Medicamentos con Alerta <span class="count-badge">${list.length}</span></div>`;
-          html += list.map(r => `
-            <div class="card amber">
-              <div class="card-header">
-                <span class="card-title">${r['Medicamento'] || ''}</span>
-                <span class="tag amber">${r['Categoría'] || 'Alerta'}</span>
-              </div>
-              <div class="card-body">${r['Regla / acción'] || ''}</div>
-              ${r['Escalar a'] ? `<div class="card-row"><strong>Escalar a:</strong> ${r['Escalar a']}</div>` : ''}
-            </div>`).join('');
+          html += list.map(r => `<div class="card amber">
+            <div class="card-header"><span class="card-title">${r['Medicamento'] || ''}</span><span class="tag amber">${r['Categoría'] || 'Alerta'}</span></div>
+            <div class="card-body">${r['Regla / acción'] || ''}</div>
+            ${r['Escalar a'] ? `<div class="card-row"><strong>Escalar a:</strong> ${r['Escalar a']}</div>` : ''}
+          </div>`).join('');
         }
-      }
-
-      else if (currentTab === 'uci') {
+      } else if (currentTab === 'uci') {
         if (currentSub === 'guias') {
           const list = (DB.guias || []).filter(r => matchesQuery(r, q));
           html += `<div class="section-title">Guías Clínicas 2026 <span class="count-badge">${list.length}</span></div>`;
-          html += list.map(r => `
-            <div class="card">
-              <div class="card-header">
-                <span class="card-title">${r['Subtema'] || r['Tema'] || ''}</span>
-                <span class="tag">${r['Tema'] || ''}</span>
-              </div>
-              <div class="card-body">${r['Criterio / indicación'] || ''}</div>
-            </div>`).join('');
+          html += list.map(r => `<div class="card">
+            <div class="card-header"><span class="card-title">${r['Subtema'] || r['Tema'] || ''}</span><span class="tag">${r['Tema'] || ''}</span></div>
+            <div class="card-body">${r['Criterio / indicación'] || ''}</div>
+          </div>`).join('');
         } else {
           const list = (DB.uci || []).filter(r => matchesQuery(r, q));
-          const shown = list.slice(0, 60);
-          html += `<div class="section-title">Criterios UCI <span class="count-badge">${list.length} criterios</span></div>`;
-          html += shown.map(r => `
-            <div class="card">
-              <div class="card-header">
-                <span class="card-title">${r['Sistema / categoría'] || ''}</span>
-                <span class="tag">${r['Unidad'] || 'UCI'}</span>
-              </div>
-              <div class="card-body">${r['Criterio'] || ''}</div>
-            </div>`).join('');
-          if (list.length > 60) html += `<p style="text-align:center;font-size:0.78rem;color:#64748B;margin:12px 0;">Mostrando 60 de ${list.length}. Usa el buscador para filtrar por sistema o unidad.</p>`;
+          html += `<div class="section-title">Criterios UCI <span class="count-badge">${list.length}</span></div>`;
+          html += list.slice(0, 60).map(r => `<div class="card">
+            <div class="card-header"><span class="card-title">${r['Sistema / categoría'] || ''}</span><span class="tag">${r['Unidad'] || 'UCI'}</span></div>
+            <div class="card-body">${r['Criterio'] || ''}</div>
+          </div>`).join('');
         }
-      }
-
-      else if (currentTab === 'contactos') {
+      } else if (currentTab === 'contactos') {
         const list = (DB.contactos || []).filter(r => matchesQuery(r, q));
         html += `<div class="section-title">Directorio de Escalamiento <span class="count-badge">${list.length}</span></div>`;
-        html += list.map(r => `
-          <div class="card green">
-            <div class="card-header">
-              <span class="card-title">${r['Nombre'] || ''}</span>
-              <span class="tag green">${r['Tema'] || 'Escalamiento'}</span>
-            </div>
-            <div class="card-body">${r['Cuándo escalar'] || ''}</div>
-            ${r['Correo'] ? `<button class="btn-copy" onclick="copyText('${r['Correo']}')">Copiar: ${r['Correo']}</button>` : ''}
-            ${r['Teléfono'] ? `<div class="card-row"><strong>Tel:</strong> ${r['Teléfono']} ${r['Horario'] ? '• ' + r['Horario'] : ''}</div>` : ''}
-          </div>`).join('');
+        html += list.map(r => `<div class="card green">
+          <div class="card-header"><span class="card-title">${r['Nombre'] || ''}</span><span class="tag green">${r['Tema'] || 'Escalamiento'}</span></div>
+          <div class="card-body">${r['Cuándo escalar'] || ''}</div>
+          ${r['Correo'] ? `<button class="btn-copy" onclick="copyText('${r['Correo']}')">Copiar: ${r['Correo']}</button>` : ''}
+        </div>`).join('');
       }
 
-      out.innerHTML = html || `<div class="state-box"><p>No se encontraron resultados para "<strong>${q}</strong>".</p></div>`;
+      out.innerHTML = html || `<div class="state-box"><p>No se encontraron resultados.</p></div>`;
     }
 
-    // Event Listeners
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
